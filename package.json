@@ -2,7 +2,8 @@
   "name": "executive-os-v2-prototype",
   "version": "0.1.0",
   "private": true,
-  "description": "Standalone, isolated interactive design prototype for Executive OS V2. Not part of the production app or its pnpm workspace. Mock data only — no backend, no auth, no production dependency.",
+  "license": "MIT",
+  "description": "Interactive design prototype for Executive OS — a keyboard-first operating system concept for Executive Assistants and Chiefs of Staff. Mock data only, no backend.",
   "engines": {
     "node": ">=22 <23"
   },

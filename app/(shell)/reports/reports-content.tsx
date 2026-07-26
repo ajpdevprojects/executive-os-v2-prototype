@@ -86,7 +86,7 @@ export function ReportsContent() {
             <p className="text-[13px] font-semibold text-[var(--text-primary)]">Week of {formatDate(NOW)}</p>
             <p className="text-[11.5px] text-[var(--text-tertiary)] mt-0.5">
               Auto-generated executive summary — no manual assembly.{" "}
-              <span className="text-[var(--priority-p2)] font-medium">Track B — draft aggregation, not yet a certified engine.</span>
+              <span className="text-[var(--priority-p2)] font-medium">Concept only — not yet backed by real aggregation logic.</span>
             </p>
           </Card>
 

@@ -23,13 +23,12 @@ export function ProjectsContent() {
     <>
       <Topbar
         title="Projects"
-        description="Executive execution around software delivery — complements Jira, doesn't replace it. Track B — additive schema."
+        description="Executive-level visibility into delivery — complements tools like Jira, doesn't replace them."
       />
       <div className="px-4 md:px-8 py-6 max-w-[880px] mx-auto">
         <div className="mb-4 flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--accent-500)]/30 bg-[var(--accent-100)]/10 p-3 text-[11.5px] text-[var(--text-secondary)]">
           <CircleDot size={13} className="mt-0.5 shrink-0 text-[var(--accent-400)]" />
-          Project Intelligence is Version 2 Track B scope — a minimal additive <code className="text-[var(--accent-400)]">projects</code> table
-          plus nullable links from existing commitments/decisions/meetings, not a parallel Jira-style entity graph.
+          Concept only — a lightweight grouping layer over existing commitments and decisions, not a parallel project-tracking system.
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {seedProjects.map((p) => {

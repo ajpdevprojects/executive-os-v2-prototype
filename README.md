@@ -1,40 +1,90 @@
-# Executive OS V2 — Interactive Design Prototype
+# Executive OS — V2 Design Prototype
 
-Standalone, isolated Next.js application. **Not connected to the production backend, not part of the root pnpm workspace, not deployed anywhere.** Mock data only (`lib/mock-data.ts`), shaped 1:1 against the real production types so every screen traces directly to a real backend query — see `../docs/V2_SCREEN_MAP.md`.
+**An interactive design prototype exploring a premium, keyboard-first operating system for Executive Assistants and Chiefs of Staff who support technical executives.**
 
-This prototype is the UI source of truth for V2 implementation, per the Founder-approved design validation phase. See `../docs/V2_DESIGN_REVIEW.md` for the full design package and approval gate.
+This is a fully interactive Next.js application — real routing, real keyboard shortcuts, a real command palette, dark and light themes, responsive layouts — built entirely on mock data to validate a design direction before any production code was written. It is **not** a finished product, and it isn't wired to any backend, database, or authentication provider.
+
+[**Live preview →**](#) _(add your deployed URL here)_
+
+---
+
+## What this is
+
+Executive OS is a concept for a single-operator command system built around one idea: a task, a "waiting-on," a follow-up, and an executive's own promise are all the same underlying shape — *someone owes something to someone, by a time, and here is when to chase it.* Instead of a generic CRUD dashboard, the product is organized around the actual daily workflow of an EA: what needs attention right now, what a meeting needs to become before it can close, and how an inbox becomes tracked work rather than a pile of unread mail.
+
+This repository is the **design validation layer** — a click-through prototype used to pressure-test the interaction design, information architecture, and visual language before committing to a production build. Every screen, every keyboard shortcut, and every interaction pattern here is what a production implementation is expected to match.
+
+## Screens
+
+| | |
+|---|---|
+| ![Mission Control](_screens/01-mission-control.png) | ![Meeting Workspace](_screens/04-meeting-workspace.png) |
+| Mission Control — the daily entry point | Meeting Workspace — agenda, notes, decisions, commitments |
+| ![Command Palette](_screens/15-command-palette.png) | ![Mobile](_screens/24-mission-control-mobile.png) |
+| ⌘K Command Palette | Responsive down to mobile |
+
+More in [`_screens/`](_screens/) — 28 images covering every screen in dark and light themes, desktop/tablet/mobile.
+
+## Highlights
+
+- **Keyboard-first** — `⌘K` for a command palette that navigates and searches everything; `C` for a sub-5-second capture flow from anywhere; `?` for a full shortcuts reference.
+- **Dark-first design system** — a complete token set (color, type, spacing, motion, elevation) with light as a fully-supported second theme, not an afterthought.
+- **Workflow-first, not CRUD-first** — every screen is built to answer "what does this person need to know or do next," not just list records.
+- **Fully responsive** — real breakpoint behavior at desktop, tablet, and mobile, including a slide-over navigation drawer.
+- **Realistic mock data** — fixtures use a fixed reference date so the app looks identical on every load; nothing is randomly generated or dependent on the real calendar.
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Radix UI primitives · [cmdk](https://cmdk.paco.me/) · [Lucide](https://lucide.dev/) icons
+
+No backend, no database, no auth provider, no environment variables.
 
 ## Running locally
 
 ```bash
-cd prototype
-pnpm install   # isolated install — own pnpm-workspace.yaml, own lockfile
-pnpm dev       # http://localhost:3000 by default
+pnpm install
+pnpm dev
 ```
 
-No environment variables, no database, no auth required — it's a static mock-data app.
-
-## Structure
-
-```
-app/(shell)/            every authenticated screen, behind the persistent nav shell
-app/sign-in/             the one unauthenticated route
-components/ui/           design system primitives (see docs/V2_DESIGN_SYSTEM.md)
-components/shell/        sidebar, topbar, command palette, capture modal, keyboard shortcuts
-lib/types.ts             domain types mirroring the real backend 1:1
-lib/mock-data.ts         realistic fixtures, fixed anchor date (no hydration mismatch)
-scripts/capture-screenshots.mjs   regenerates the flagship screenshot package into _screens/
-```
-
-## Regenerating the screenshot package
+Open [http://localhost:3000](http://localhost:3000). That's the whole setup — there's nothing else to configure.
 
 ```bash
-pnpm dev &                          # start the dev server first
+pnpm build   # production build — every route pre-renders as static content
+```
+
+## Project structure
+
+```
+app/(shell)/        every screen, behind the persistent navigation shell
+app/sign-in/         the one route outside the shell
+components/ui/       design system primitives — buttons, cards, dialogs, tables, badges…
+components/shell/    sidebar, command palette, quick capture, keyboard shortcuts
+lib/types.ts         domain model for the prototype's mock data
+lib/mock-data.ts     realistic fixtures, fixed reference date
+scripts/             regenerates the screenshot package in _screens/
+```
+
+## Regenerating the screenshots
+
+```bash
+pnpm dev &
 node scripts/capture-screenshots.mjs
 ```
 
-Screenshots land in `_screens/`, numbered to match the flagship list in `../docs/V2_DESIGN_REVIEW.md`.
+## Deploying
 
-## Why standalone
+This is a stock Next.js app with zero required configuration — Vercel's default settings (no Root Directory override, no environment variables) work out of the box:
 
-This directory intentionally has its own `pnpm-workspace.yaml`, `package.json`, and lockfile so `pnpm install`/`pnpm build`/CI at the repository root never sees it — the production app, its schema, and its CI gates are completely unaffected by anything in this directory. See `../docs/V2_UX_INITIATIVE_PLAN.md` §5 for why this isolation matters.
+```bash
+npx vercel
+```
+
+Or connect the repo in the Vercel dashboard and deploy directly.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). Free to use as a reference for your own dashboard/console-style products.
+
+---
+
+_Design prototype only. All data shown is fictional. Not affiliated with or connected to any production system._

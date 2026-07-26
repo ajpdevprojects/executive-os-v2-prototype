@@ -18,10 +18,8 @@ export function ExecutiveReferenceContent() {
         <div className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--priority-p2)]/30 bg-[var(--priority-p2-bg)] p-3.5 text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
           <ShieldQuestion size={15} className="mt-0.5 shrink-0 text-[var(--priority-p2)]" />
           <span>
-            Scope-constrained by design: <code className="text-[var(--priority-p2)]">SPECIFICATION.md</code> §2.4 names &ldquo;not a document
-            editor or a wiki&rdquo; as a locked non-goal. This page only indexes decisions, meeting summaries, and reference-tagged mail
-            already captured elsewhere — it has no authoring surface. Expanding it into notes/pages requires a Change Request against
-            the locked spec, a pending decision for the Founder — see the Design Review document.
+            Scope-constrained by design: this is deliberately <strong>not</strong> a document editor or a wiki. This page only indexes
+            decisions, meeting summaries, and reference-tagged messages already captured elsewhere — it has no authoring surface.
           </span>
         </div>
 
