@@ -1,0 +1,4 @@
+# Marks this directory as its own pnpm workspace root, independent of the
+# production repo's workspace at /home/user/executive-os. Without this file,
+# pnpm walks up and silently installs against the root's lockfile instead of
+# this package.json. This prototype is never part of the root workspace.
