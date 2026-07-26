@@ -28,7 +28,8 @@ async function main() {
     const ctx = await browser.newContext({ viewport: DESKTOP });
     const page = await ctx.newPage();
     const screens = [
-      ["/", "01-mission-control.png"],
+      ["/", "00-landing.png"],
+      ["/dashboard", "01-mission-control.png"],
       ["/execution", "02-execution.png"],
       ["/meetings", "03-meetings-list.png"],
       ["/meetings/m-vendorco", "04-meeting-workspace.png"],
@@ -66,7 +67,7 @@ async function main() {
     await shot(page, "02c-execution-detail-panel.png");
 
     // Command palette
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/dashboard", { waitUntil: "networkidle" });
     await page.keyboard.press("Meta+k");
     await page.waitForTimeout(250);
     await shot(page, "15-command-palette.png");
@@ -107,7 +108,7 @@ async function main() {
     const page = await ctx.newPage();
     await page.addInitScript(() => window.localStorage.setItem("eos-theme", "light"));
     for (const [url, file] of [
-      ["/", "19-mission-control-light.png"],
+      ["/dashboard", "19-mission-control-light.png"],
       ["/execution", "20-execution-light.png"],
       ["/meetings/m-vendorco", "21-meeting-workspace-light.png"],
     ]) {
@@ -123,21 +124,28 @@ async function main() {
     const ctx = await browser.newContext({ viewport: TABLET });
     const page = await ctx.newPage();
     for (const [url, file] of [
-      ["/", "22-mission-control-tablet.png"],
+      ["/dashboard", "22-mission-control-tablet.png"],
       ["/execution", "23-execution-tablet.png"],
     ]) {
       await page.goto(BASE + url, { waitUntil: "networkidle" });
       await page.waitForTimeout(150);
       await shot(page, file);
     }
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(150);
+    await shot(page, "28-landing-tablet.png");
     await ctx.close();
   }
 
   // ---- Mobile ----
   {
-    const ctx = await browser.newContext({ viewport: MOBILE });
+    const ctx = await browser.newContext({ viewport: MOBILE, deviceScaleFactor: 2 });
     const page = await ctx.newPage();
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(150);
+    await shot(page, "27-landing-mobile.png");
+
+    await page.goto(BASE + "/dashboard", { waitUntil: "networkidle" });
     await page.waitForTimeout(150);
     await shot(page, "24-mission-control-mobile.png");
 
@@ -146,7 +154,7 @@ async function main() {
     await shot(page, "25-execution-mobile.png");
 
     // Mobile nav drawer open
-    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/dashboard", { waitUntil: "networkidle" });
     await page.getByLabel("Open navigation").click();
     await page.waitForTimeout(250);
     await shot(page, "26-mobile-nav-drawer.png");

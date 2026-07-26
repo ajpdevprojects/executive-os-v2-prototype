@@ -33,7 +33,7 @@ export type NavItem = {
  * docs/V2_INFORMATION_ARCHITECTURE.md for the explanation.
  */
 export const primaryNav: NavItem[] = [
-  { href: "/", label: "Mission Control", icon: LayoutGrid },
+  { href: "/dashboard", label: "Mission Control", icon: LayoutGrid },
   { href: "/inbox", label: "CTO Inbox", icon: Inbox, badgeCount: 8 },
   { href: "/meetings", label: "Meetings", icon: CalendarDays },
   { href: "/execution", label: "Execution", icon: CheckSquare, badgeCount: 2 },

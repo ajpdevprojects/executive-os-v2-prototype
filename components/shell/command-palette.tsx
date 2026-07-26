@@ -98,7 +98,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
               <Command.Group heading="Navigate" className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-[var(--text-tertiary)]">
                 {[
-                  { href: "/", label: "Mission Control", icon: LayoutGrid },
+                  { href: "/dashboard", label: "Mission Control", icon: LayoutGrid },
                   { href: "/inbox", label: "CTO Inbox", icon: Inbox },
                   { href: "/meetings", label: "Meetings", icon: CalendarDays },
                   { href: "/execution", label: "Execution", icon: CheckSquare },

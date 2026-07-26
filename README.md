@@ -18,12 +18,14 @@ This repository is the **design validation layer** — a click-through prototype
 
 | | |
 |---|---|
-| ![Mission Control](_screens/01-mission-control.png) | ![Meeting Workspace](_screens/04-meeting-workspace.png) |
-| Mission Control — the daily entry point | Meeting Workspace — agenda, notes, decisions, commitments |
-| ![Command Palette](_screens/15-command-palette.png) | ![Mobile](_screens/24-mission-control-mobile.png) |
-| ⌘K Command Palette | Responsive down to mobile |
+| ![Landing](_screens/00-landing.png) | ![Mission Control](_screens/01-mission-control.png) |
+| Landing — the product story, before you enter | Mission Control — the daily entry point |
+| ![Meeting Workspace](_screens/04-meeting-workspace.png) | ![Command Palette](_screens/15-command-palette.png) |
+| Meeting Workspace — agenda, notes, decisions, commitments | ⌘K Command Palette |
+| ![Mobile](_screens/24-mission-control-mobile.png) | ![Landing, mobile](_screens/27-landing-mobile.png) |
+| Responsive down to mobile | The landing page is responsive too |
 
-More in [`_screens/`](_screens/) — 28 images covering every screen in dark and light themes, desktop/tablet/mobile.
+More in [`_screens/`](_screens/) — 32 images covering every screen in dark and light themes, desktop/tablet/mobile.
 
 ## Highlights
 
@@ -46,7 +48,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). That's the whole setup — there's nothing else to configure.
+Open [http://localhost:3000](http://localhost:3000) for the landing page, or jump straight to [http://localhost:3000/dashboard](http://localhost:3000/dashboard) for Mission Control. That's the whole setup — there's nothing else to configure.
 
 ```bash
 pnpm build   # production build — every route pre-renders as static content
@@ -55,8 +57,11 @@ pnpm build   # production build — every route pre-renders as static content
 ## Project structure
 
 ```
-app/(shell)/        every screen, behind the persistent navigation shell
+app/page.tsx         the landing page — the product story, before you enter
+app/(shell)/         every product screen, behind the persistent navigation shell
+                      (Mission Control lives at /dashboard)
 app/sign-in/         the one route outside the shell
+components/landing/  landing-page-only building blocks (e.g. the flow-chain diagrams)
 components/ui/       design system primitives — buttons, cards, dialogs, tables, badges…
 components/shell/    sidebar, command palette, quick capture, keyboard shortcuts
 lib/types.ts         domain model for the prototype's mock data
