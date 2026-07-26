@@ -93,7 +93,7 @@ export function MissionControlContent() {
                             <SensitivityMark tier={c.sensitivity} />
                           </p>
                         </div>
-                        {c.ownerPersonId && <Avatar name={personName(c.ownerPersonId)!} size={18} />}
+                        {c.ownerPersonId && <Avatar name={personName(c.ownerPersonId)!} seed={c.ownerPersonId} size={18} />}
                         <span className={cn("text-[11.5px] tabular-nums shrink-0", overdue.includes(c) ? "text-[var(--priority-p1)] font-medium" : "text-[var(--text-tertiary)]")}>
                           {formatRelative(c.dueAt, NOW)}
                         </span>
@@ -142,7 +142,7 @@ export function MissionControlContent() {
                       </div>
                       {c.ownerPersonId && (
                         <span className="flex items-center gap-1.5 text-[11.5px] text-[var(--text-tertiary)]">
-                          <Avatar name={personName(c.ownerPersonId)!} size={16} />
+                          <Avatar name={personName(c.ownerPersonId)!} seed={c.ownerPersonId!} size={16} />
                           {personName(c.ownerPersonId)}
                         </span>
                       )}

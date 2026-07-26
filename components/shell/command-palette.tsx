@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Command } from "cmdk";
+import * as RadixDialog from "@radix-ui/react-dialog";
 import { useRouter } from "next/navigation";
 import {
   Search, SquarePen, Sun, Moon, LayoutGrid, Inbox, CalendarDays, CheckSquare,
@@ -23,6 +24,7 @@ export function useCommandPalette() {
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
+  const inputRef = React.useRef<HTMLInputElement>(null);
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const { openCapture } = useCapture();
@@ -43,9 +45,9 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
       } else if (!typing && !isOpen && e.key.toLowerCase() === "c") {
         e.preventDefault();
         openCapture();
-      } else if (e.key === "Escape") {
-        setOpen(false);
       }
+      // Escape-to-close is handled by Radix Dialog itself once open — no
+      // manual handling needed here (avoids a redundant double-close).
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -59,27 +61,36 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
   return (
     <Ctx.Provider value={{ open, close, isOpen }}>
       {children}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 pt-[14vh] backdrop-blur-[2px] animate-fade-in"
-          onClick={close}
-        >
-          <Command
-            shouldFilter
-            className="w-[92vw] max-w-[600px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-overlay)] shadow-[var(--shadow-overlay)] animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-3">
-              <Search size={15} className="text-[var(--text-tertiary)] shrink-0" />
-              <Command.Input
-                autoFocus
-                value={query}
-                onValueChange={setQuery}
-                placeholder="Search commitments, meetings, people, decisions… or jump to a page"
-                className="h-11 w-full bg-transparent text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-disabled)] outline-none"
-              />
-              <Kbd>esc</Kbd>
-            </div>
+      <RadixDialog.Root open={isOpen} onOpenChange={(o) => !o && close()}>
+        <RadixDialog.Portal>
+          {/* Radix owns focus trapping, Escape-to-close, and dialog ARIA
+              semantics here — the palette previously used a hand-rolled
+              <div> overlay with none of that (V2_SELF_REVIEW.md finding #2). */}
+          <RadixDialog.Overlay className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 pt-[14vh] backdrop-blur-[2px] data-[state=open]:animate-fade-in">
+            <RadixDialog.Content
+              onOpenAutoFocus={(e) => {
+                // cmdk's own Input manages focus; let it, not Radix's default target.
+                e.preventDefault();
+                inputRef.current?.focus();
+              }}
+              className="w-[92vw] max-w-[600px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-overlay)] shadow-[var(--shadow-overlay)] data-[state=open]:animate-scale-in focus:outline-none"
+            >
+              <RadixDialog.Title className="sr-only">Command Palette</RadixDialog.Title>
+              <RadixDialog.Description className="sr-only">
+                Search commitments, meetings, people, and decisions, or jump to a page.
+              </RadixDialog.Description>
+              <Command shouldFilter className="contents">
+                <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-3">
+                  <Search size={15} className="text-[var(--text-tertiary)] shrink-0" />
+                  <Command.Input
+                    ref={inputRef}
+                    value={query}
+                    onValueChange={setQuery}
+                    placeholder="Search commitments, meetings, people, decisions… or jump to a page"
+                    className="h-11 w-full bg-transparent text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-disabled)] outline-none"
+                  />
+                  <Kbd>esc</Kbd>
+                </div>
             <Command.List className="max-h-[420px] overflow-y-auto p-2">
               <Command.Empty className="py-8 text-center text-[13px] text-[var(--text-tertiary)]">
                 No results for &ldquo;{query}&rdquo;
@@ -94,7 +105,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
                   { href: "/decisions", label: "Decisions", icon: Scale },
                   { href: "/projects", label: "Projects", icon: FolderKanban },
                   { href: "/people", label: "People", icon: Users },
-                  { href: "/knowledge", label: "Knowledge", icon: BookOpen },
+                  { href: "/reference", label: "Executive Reference", icon: BookOpen },
                   { href: "/reports", label: "Reports", icon: BarChart3 },
                   { href: "/settings", label: "Settings", icon: SettingsIcon },
                 ].map((i) => (
@@ -164,9 +175,11 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
                 ))}
               </Command.Group>
             </Command.List>
-          </Command>
-        </div>
-      )}
+              </Command>
+            </RadixDialog.Content>
+          </RadixDialog.Overlay>
+        </RadixDialog.Portal>
+      </RadixDialog.Root>
     </Ctx.Provider>
   );
 }

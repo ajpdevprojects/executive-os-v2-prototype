@@ -49,7 +49,7 @@ export function MeetingsContent() {
                         <span className="text-[11.5px] text-[var(--text-tertiary)]">{formatDateTime(m.startsAt)}</span>
                         <span className="flex items-center -space-x-1.5">
                           {m.attendeePersonIds.slice(0, 4).map((id) => (
-                            <Avatar key={id} name={people.find((p) => p.id === id)!.displayName} size={17} className="ring-2 ring-[var(--surface-raised)]" />
+                            <Avatar key={id} name={people.find((p) => p.id === id)!.displayName} seed={id} size={17} className="ring-2 ring-[var(--surface-raised)]" />
                           ))}
                         </span>
                         {m.readiness.length > 0 && (

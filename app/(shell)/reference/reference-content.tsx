@@ -6,14 +6,14 @@ import { Card } from "@/components/ui/card";
 import { decisions, meetings, proposals } from "@/lib/mock-data";
 import { formatDate } from "@/lib/utils";
 
-export function KnowledgeContent() {
+export function ExecutiveReferenceContent() {
   const decidedItems = decisions.filter((d) => d.state === "decided");
   const closedMeetings = meetings.filter((m) => m.summary);
   const referenceMail = proposals.filter((p) => p.v2_category === "reference");
 
   return (
     <>
-      <Topbar title="Knowledge" description="A searchable reference index — not a wiki or document editor." />
+      <Topbar title="Executive Reference" description="A searchable reference index — not a wiki or document editor." />
       <div className="px-4 md:px-8 py-6 max-w-[820px] mx-auto flex flex-col gap-6">
         <div className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--priority-p2)]/30 bg-[var(--priority-p2-bg)] p-3.5 text-[11.5px] text-[var(--text-secondary)] leading-relaxed">
           <ShieldQuestion size={15} className="mt-0.5 shrink-0 text-[var(--priority-p2)]" />

@@ -36,7 +36,7 @@ async function main() {
       ["/decisions", "06-decisions.png"],
       ["/people", "07-people.png"],
       ["/projects", "08-projects.png"],
-      ["/knowledge", "09-knowledge.png"],
+      ["/reference", "09-executive-reference.png"],
       ["/reports", "10-daily-brief.png"],
       ["/jobs", "12-job-health.png"],
       ["/settings", "13-settings.png"],

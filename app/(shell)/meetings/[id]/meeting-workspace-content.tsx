@@ -116,7 +116,7 @@ export function MeetingWorkspaceContent({ meetingId }: { meetingId: string }) {
                         {!c.ownerPersonId && (
                           <span className="text-[10.5px] font-medium text-[var(--priority-p2)]">No owner</span>
                         )}
-                        {c.ownerPersonId && <Avatar name={personName(c.ownerPersonId)!} size={17} />}
+                        {c.ownerPersonId && <Avatar name={personName(c.ownerPersonId)!} seed={c.ownerPersonId} size={17} />}
                         <StateDot state={c.state} />
                       </li>
                     ))}
@@ -177,7 +177,7 @@ export function MeetingWorkspaceContent({ meetingId }: { meetingId: string }) {
                 const p = people.find((pp) => pp.id === id)!;
                 return (
                   <div key={id} className="flex items-center gap-2">
-                    <Avatar name={p.displayName} size={22} />
+                    <Avatar name={p.displayName} seed={p.id} size={22} />
                     <div className="min-w-0">
                       <p className="text-[12.5px] text-[var(--text-primary)] truncate">{p.displayName}</p>
                       <p className="text-[10.5px] text-[var(--text-tertiary)] truncate">{p.roleTitle}</p>

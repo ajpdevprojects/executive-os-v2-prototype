@@ -124,7 +124,7 @@ export function Sidebar() {
       </nav>
 
       <div className={cn("flex items-center gap-2 px-3 py-2.5 border-t border-[var(--border-subtle)]", collapsed && "justify-center px-0")}>
-        <Avatar name={currentOperator.displayName} size={22} />
+        <Avatar name={currentOperator.displayName} seed={currentOperator.id} size={22} />
         {!collapsed && (
           <div className="min-w-0">
             <p className="text-[12px] font-medium text-[var(--text-primary)] truncate">{currentOperator.displayName}</p>

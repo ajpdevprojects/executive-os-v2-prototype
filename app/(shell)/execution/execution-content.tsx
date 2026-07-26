@@ -76,7 +76,7 @@ export function ExecutionContent() {
                         onClick={() => triage(c.id, p.id)}
                         className="flex items-center gap-1 rounded-[var(--radius-full)] border border-[var(--border-default)] pl-1 pr-2 py-0.5 text-[11.5px] text-[var(--text-secondary)] hover:border-[var(--accent-500)] hover:text-[var(--text-primary)] transition-colors"
                       >
-                        <Avatar name={p.displayName} size={16} />
+                        <Avatar name={p.displayName} seed={p.id} size={16} />
                         {p.displayName.split(" ")[0]}
                       </button>
                     ))}
@@ -110,7 +110,7 @@ export function ExecutionContent() {
                         <span className="hidden sm:block shrink-0">
                           <StateDot state={c.state} />
                         </span>
-                        {c.ownerPersonId && <Avatar name={personName(c.ownerPersonId)!} size={18} />}
+                        {c.ownerPersonId && <Avatar name={personName(c.ownerPersonId)!} seed={c.ownerPersonId} size={18} />}
                         <span className={cn("w-14 shrink-0 text-right text-[11.5px] tabular-nums", overdue ? "text-[var(--priority-p1)] font-medium" : "text-[var(--text-tertiary)]")}>
                           {formatRelative(c.dueAt, NOW)}
                         </span>

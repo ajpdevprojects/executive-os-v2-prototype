@@ -27,7 +27,7 @@ export function PeopleContent() {
             return (
               <Card key={p.id} className="p-4">
                 <div className="flex items-start gap-3">
-                  <Avatar name={p.displayName} size={36} />
+                  <Avatar name={p.displayName} seed={p.id} size={36} />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13.5px] font-medium text-[var(--text-primary)] flex items-center gap-1.5">
                       {p.displayName}

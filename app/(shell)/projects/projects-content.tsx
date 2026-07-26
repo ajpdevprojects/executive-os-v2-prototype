@@ -49,7 +49,7 @@ export function ProjectsContent() {
                   <div className="flex items-center justify-between mt-3 pt-3 border-t border-[var(--border-subtle)]">
                     <span className="flex -space-x-1.5">
                       {p.stakeholderPersonIds.slice(0, 3).map((id) => (
-                        <Avatar key={id} name={people.find((pp) => pp.id === id)!.displayName} size={18} className="ring-2 ring-[var(--surface-raised)]" />
+                        <Avatar key={id} name={people.find((pp) => pp.id === id)!.displayName} seed={id} size={18} className="ring-2 ring-[var(--surface-raised)]" />
                       ))}
                     </span>
                     <span className="text-[10.5px] text-[var(--text-tertiary)]">
@@ -75,7 +75,7 @@ export function ProjectsContent() {
                     const p = people.find((pp) => pp.id === id)!;
                     return (
                       <div key={id} className="flex items-center gap-2">
-                        <Avatar name={p.displayName} size={20} />
+                        <Avatar name={p.displayName} seed={p.id} size={20} />
                         <span className="text-[12.5px] text-[var(--text-primary)]">{p.displayName}</span>
                       </div>
                     );

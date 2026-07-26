@@ -22,8 +22,11 @@ export type NavItem = {
 
 /**
  * Primary IA per the approved V2 Brief (Mission Control / CTO Inbox /
- * Meetings / Execution / Projects / People / Knowledge / Reports /
- * Settings). Decisions is kept first-class (not named in the Brief's
+ * Meetings / Execution / Projects / People / Executive Reference / Reports /
+ * Settings — "Executive Reference" renamed from "Knowledge" per the
+ * Founder's Design Review Approved decision: read-only reference workspace,
+ * never a document editor or wiki, unless a future Change Request expands
+ * it). Decisions is kept first-class (not named in the Brief's
  * literal nav list) because the Brief's own Prototype Requirements name
  * "Decision workflow" as a required interactive workflow, and the
  * production Decision Engine is a distinct entity from Commitment — see
@@ -37,7 +40,7 @@ export const primaryNav: NavItem[] = [
   { href: "/decisions", label: "Decisions", icon: Scale, badgeCount: 3 },
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/people", label: "People", icon: Users },
-  { href: "/knowledge", label: "Knowledge", icon: BookOpen },
+  { href: "/reference", label: "Executive Reference", icon: BookOpen },
   { href: "/reports", label: "Reports", icon: BarChart3 },
 ];
 
